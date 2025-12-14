@@ -1,9 +1,21 @@
+// src/main.ts
 import { NestFactory } from '@nestjs/core';
 import { AppModule } from './app.module';
 import { DocumentBuilder, SwaggerModule } from '@nestjs/swagger';
 import * as dotenv from 'dotenv';
 import * as cookieParser from 'cookie-parser';
-dotenv.config();
+
+dotenv.config(); // ensure .env is loaded for this simple test
+
+// --- ENV TEST (remove after verifying) ---
+console.log('--- ENV TEST START ---');
+console.log('ADMIN_TOKEN =', process.env.ADMIN_TOKEN);
+console.log('EXPA_TOKEN =', process.env.EXPA_TOKEN);
+console.log('EXPA_ENDPOINT =', process.env.EXPA_ENDPOINT);
+console.log('LC_ID =', process.env.LC_ID);
+console.log('FRONTEND_URL =', process.env.FRONTEND_URL);
+console.log('--- ENV TEST END ---');
+// -----------------------------------------
 
 async function bootstrap() {
   const app = await NestFactory.create(AppModule);
@@ -28,7 +40,7 @@ async function bootstrap() {
   const document = SwaggerModule.createDocument(app, config);
   SwaggerModule.setup('api', app, document);
 
-  const port = process.env.PORT || 3000;
+  const port = Number(process.env.PORT || 3000);
   await app.listen(port);
   console.log(`Server listening on ${port}`);
 }
