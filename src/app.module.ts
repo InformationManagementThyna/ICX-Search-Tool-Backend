@@ -11,6 +11,7 @@ import { CurrencyModule } from './currency/currency.module';
 
 import { AppController } from './app.controller';
 import { AppService } from './app.service';
+import { EpSearchModule } from './ep-search/ep-search.module';
 
 @Module({
   imports: [
@@ -31,6 +32,7 @@ import { AppService } from './app.service';
     AuthenticationModule,
     OpportunitiesModule,
     CurrencyModule,
+    EpSearchModule, // <-- add this
   ],
   controllers: [AppController],
   providers: [AppService],
