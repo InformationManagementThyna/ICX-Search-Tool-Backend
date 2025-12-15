@@ -12,6 +12,7 @@ import { CurrencyModule } from './currency/currency.module';
 import { AppController } from './app.controller';
 import { AppService } from './app.service';
 import { EpSearchModule } from './ep-search/ep-search.module';
+import { CostLifeModule } from './cost-life/cost-life.module';
 
 @Module({
   imports: [
@@ -33,6 +34,7 @@ import { EpSearchModule } from './ep-search/ep-search.module';
     OpportunitiesModule,
     CurrencyModule,
     EpSearchModule, // <-- add this
+    CostLifeModule,
   ],
   controllers: [AppController],
   providers: [AppService],
