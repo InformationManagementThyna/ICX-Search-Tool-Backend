@@ -1,30 +1,49 @@
-// simple DTOs / interfaces for the response
-
+// src/ep-search/dto/ep-search.dto.ts
 export interface PersonSummary {
-  id: number | string;
-  first_name?: string;
-  last_name?: string;
-  email?: string;
+  id: string | number;
+  first_name?: string | null;
+  last_name?: string | null;
+  full_name?: string | null;
+  email?: string | null;
 }
 
 export interface OpportunitySummary {
-  id?: number | string;
-  program?: string;
-  title?: string;
-  host_lc?: { id?: number | string; name?: string };
+  id?: string | number;
+  title?: string | null;
+  organisation?: { id?: string | number; name?: string | null } | null;
+  host_lc?: { id?: string | number; name?: string | null } | null;
+}
+
+export interface SlotSummary {
+  id?: string | number;
+  title?: string | null;
+  start_date?: string | null;
+  end_date?: string | null;
 }
 
 export interface ExchangeSummary {
-  application_id?: number | string;
-  status?: string;
-  start_date?: string;
-  end_date?: string;
-  opportunity?: OpportunitySummary;
+  application_id?: string | number;
+  id?: string | number;
+  created_at?: string | null;
+  current_status?: string | null;
+  status?: string | null;
+  experience_start_date?: string | null;
+  experience_end_date?: string | null;
+  date_matched?: string | null;
+  date_approved?: string | null;
+  date_realized?: string | null;
+  matched_or_rejected_at?: string | null;
+  host_lc?: { id?: string | number; name?: string | null } | null;
+  host_lc_name?: string | null;
+  meta?: any | null;
+  opportunity?: OpportunitySummary | null;
+  slot?: SlotSummary | null;
+  person?: PersonSummary | null;
 }
 
 export interface EpSearchResult {
   found: boolean;
-  person?: PersonSummary;
+  person?: PersonSummary | null;
   exchanges?: ExchangeSummary[];
-  message?: string;
+  message?: string | null;
 }

@@ -1,3 +1,4 @@
+// src/ep-search/ep-search.module.ts
 import { Module } from '@nestjs/common';
 import { HttpModule } from '@nestjs/axios';
 import { ConfigModule, ConfigService } from '@nestjs/config';
@@ -6,7 +7,7 @@ import { EpSearchController } from './ep-search.controller';
 
 @Module({
   imports: [
-    // Configure HttpModule using ConfigService so we can set timeout from env
+    ConfigModule,
     HttpModule.registerAsync({
       imports: [ConfigModule],
       useFactory: (config: ConfigService) => ({
