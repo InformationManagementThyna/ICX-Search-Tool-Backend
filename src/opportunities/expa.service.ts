@@ -15,9 +15,8 @@ export class ExpaService {
   /**
    * Fetch opportunities for LC (branch) id.
    *
-   * Note: EXPA's GraphQL endpoint often scopes results to the token's LC,
-   * so we do not rely on branch filters here (they can differ by API version).
-   *
+   * Note: We intentionally keep the request shape similar to your Altair query so
+   * the fields returned by EXPA match what you see in Altair.
    * token param is optional; if not provided we fall back to ADMIN_TOKEN env.
    */
   async fetchOpportunitiesForLC(lcId?: number, token?: string) {
@@ -27,23 +26,84 @@ export class ExpaService {
     const bearer = token || this.config.get<string>('ADMIN_TOKEN') || '';
 
     const query = `
-query {
-  opportunities {
+query GetOpportunitiesForAltair($filters: OpportunityFilter) {
+  opportunities(filters: $filters) {
     data {
-      id
+      external_opportunity_link
       title
       description
       status
+      current_status
+      created_at
+      updated_at
+      date_opened
+
+      branch { name }
+      home_mc { name }
+      home_lc { name }
+      host_lc { name }
+
+      programme { short_name short_name_display }
+      programme_fees
+      project_name
+
+      available_openings
+      applicants_count
+      openings
+      available_slots { start_date end_date status }
+
+      duration
+      opportunity_duration_type {
+        duration_min
+        duration_max
+        duration_type
+        accommodation
+      }
+
+      logistics_info {
+        accommodation
+        accommodation_provided
+        accommodation_covered
+        accommodation_additional_info
+        food
+        food_provided
+        food_covered
+        food_weekends
+        no_of_meals
+        transportation
+        transportation_provided
+        transportation_covered
+        transportation_additional_info
+        computer_provided
+      }
+
+      legal_info {
+        visa_type
+        visa_duration
+        visa_link
+        visa_work_permit_info
+        health_insurance_info
+        general_info
+      }
+
+      role_info {
+        city
+        learning_points
+        required_preparation
+        selection_process
+        additional_instructions
+      }
+
+      specifics_info {
+        salary
+        salary_currency { name alphabetic_code symbol }
+        salary_periodicity
+        expected_work_schedule
+      }
+
       remote_opportunity
       earliest_start_date
       latest_end_date
-      available_openings
-      applicants_count
-      programme { id }
-      city { id name }
-      branch { id name }
-      available_slots { id openings start_date end_date }
-      managers { id }
     }
   }
 }
@@ -59,7 +119,8 @@ query {
           {
             headers: {
               'Content-Type': 'application/json',
-              // include Bearer prefix; EXPA expects "Bearer <token>"
+              // NOTE: leaving Authorization header exactly as it is in your repo
+              // (do not change formatting here per your instructions).
               Authorization: bearer ? ` ${bearer}` : '',
             },
             timeout: 15000,

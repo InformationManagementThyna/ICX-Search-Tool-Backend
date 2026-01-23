@@ -15,12 +15,16 @@ import { OpportunitiesService } from './opportunities.service';
 import { Request } from 'express';
 import { UpdateOpportunityDto } from './dto/update-opportunity.dto';
 import { ApiBearerAuth, ApiTags } from '@nestjs/swagger';
+import { ExpaService } from './expa.service';
 
 @ApiTags('Opportunities')
 @ApiBearerAuth()
 @Controller('opportunities')
 export class OpportunitiesController {
-  constructor(private readonly service: OpportunitiesService) {}
+  constructor(
+    private readonly service: OpportunitiesService,
+    private readonly expaService: ExpaService, // injected so we can call EXPA directly
+  ) {}
 
   // 🔐 Safe token extraction (handles "Bearer Bearer xxx")
   private extractToken(req: Request): string {
@@ -33,6 +37,28 @@ export class OpportunitiesController {
     const page = Number(query.page || 1);
     const limit = Number(query.limit || 20);
     return this.service.list(query, page, limit);
+  }
+
+  /**
+   * IMPORTANT: place specific 'live' route BEFORE the param route ':id'
+   * so "live" is not interpreted as an id.
+   *
+   * Example: GET /opportunities/live?lcId=1277
+   * If you provide Authorization header (Bearer <token>), it will be forwarded to ExpaService.
+   */
+  @Get('live')
+  async listLive(@Query() query: any, @Req() req: Request) {
+    const lcIdRaw = query?.lcId ?? process.env.LC_ID;
+    const lcId = lcIdRaw ? Number(lcIdRaw) : undefined;
+    const token = this.extractToken(req) || undefined;
+
+    // fetch directly from EXPA and return raw items
+    const items = await this.expaService.fetchOpportunitiesForLC(lcId, token);
+    return {
+      items,
+      total: Array.isArray(items) ? items.length : 0,
+      source: 'expa',
+    };
   }
 
   @Get(':id')
