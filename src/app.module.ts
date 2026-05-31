@@ -5,6 +5,7 @@ import { MongooseModule } from '@nestjs/mongoose';
 import { ConfigModule } from '@nestjs/config';
 import { GraphQLModule } from '@nestjs/graphql';
 import { ApolloDriver, ApolloDriverConfig } from '@nestjs/apollo';
+import { ScheduleModule } from '@nestjs/schedule';
 import { join } from 'path';
 
 import { OpportunitiesModule } from './opportunities/opportunities.module';
@@ -14,11 +15,13 @@ import { CostLifeModule } from './cost-life/cost-life.module';
 
 import { AppController } from './app.controller';
 import { AppService } from './app.service';
-import { AppResolver } from './app.resolver'; // add this import
+import { AppResolver } from './app.resolver';
 
 @Module({
   imports: [
     ConfigModule.forRoot({ isGlobal: true }),
+
+    ScheduleModule.forRoot(),
 
     CacheModule.register({
       isGlobal: true,
@@ -44,6 +47,6 @@ import { AppResolver } from './app.resolver'; // add this import
     CostLifeModule,
   ],
   controllers: [AppController],
-  providers: [AppService, AppResolver], // add AppResolver here
+  providers: [AppService, AppResolver],
 })
 export class AppModule {}

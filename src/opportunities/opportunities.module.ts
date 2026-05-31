@@ -5,6 +5,7 @@ import { HttpModule } from '@nestjs/axios';
 import { ExpaService } from './expa.service';
 import { OpportunitiesService } from './opportunities.service';
 import { OpportunitiesResolver } from './opportunities.resolver';
+import { OpportunitiesScheduler } from './opportunities.scheduler';
 import { Opportunity, OpportunitySchema } from './schemas/opportunity.schema';
 
 @Module({
@@ -14,7 +15,12 @@ import { Opportunity, OpportunitySchema } from './schemas/opportunity.schema';
     ]),
     HttpModule,
   ],
-  providers: [OpportunitiesService, ExpaService, OpportunitiesResolver],
+  providers: [
+    OpportunitiesService,
+    ExpaService,
+    OpportunitiesResolver,
+    OpportunitiesScheduler,
+  ],
   exports: [OpportunitiesService],
 })
 export class OpportunitiesModule {}
