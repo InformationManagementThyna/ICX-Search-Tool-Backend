@@ -56,6 +56,17 @@ export class User {
 
   @Prop({ type: String, default: null, nullable: true })
   refreshTokenHash!: string | null;
+
+  // ─── password reset fields ────────────────────────────────────────────────
+
+  @Prop({ type: String, default: null, nullable: true })
+  resetCode!: string | null;
+
+  @Prop({ type: Date, default: null, nullable: true })
+  resetCodeExpiresAt!: Date | null;
+
+  @Prop({ type: Boolean, default: false })
+  resetCodeUsed!: boolean;
 }
 
 export const UserSchema = SchemaFactory.createForClass(User);

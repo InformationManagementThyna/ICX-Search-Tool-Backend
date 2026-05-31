@@ -14,6 +14,7 @@ import { EpSearchModule } from './ep-search/ep-search.module';
 import { CostLifeModule } from './cost-life/cost-life.module';
 import { AuthModule } from './auth/auth.module';
 import { UsersModule } from './users/users.module';
+import { MailModule } from './mail/mail.module';
 
 import { AppController } from './app.controller';
 import { AppService } from './app.service';
@@ -49,6 +50,7 @@ import { AppResolver } from './app.resolver';
     CostLifeModule,
     UsersModule,
     AuthModule,
+    MailModule,
   ],
   controllers: [AppController],
   providers: [AppService, AppResolver],

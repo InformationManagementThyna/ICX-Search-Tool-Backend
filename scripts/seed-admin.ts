@@ -13,7 +13,11 @@ async function bootstrap() {
 
   const usersService = app.get(UsersService);
 
-  await usersService.seedAdmin('test1@gmail.com', '12345678', 'Admin LCVP IM');
+  await usersService.seedAdmin(
+    'jerbiyassine536@gmail.com',
+    '12345678',
+    'Admin LCVP IM',
+  );
 
   await app.close();
   process.exit(0);
