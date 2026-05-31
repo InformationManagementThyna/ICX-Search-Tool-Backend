@@ -12,6 +12,8 @@ import { OpportunitiesModule } from './opportunities/opportunities.module';
 import { CurrencyModule } from './currency/currency.module';
 import { EpSearchModule } from './ep-search/ep-search.module';
 import { CostLifeModule } from './cost-life/cost-life.module';
+import { AuthModule } from './auth/auth.module';
+import { UsersModule } from './users/users.module';
 
 import { AppController } from './app.controller';
 import { AppService } from './app.service';
@@ -45,6 +47,8 @@ import { AppResolver } from './app.resolver';
     CurrencyModule,
     EpSearchModule,
     CostLifeModule,
+    UsersModule,
+    AuthModule,
   ],
   controllers: [AppController],
   providers: [AppService, AppResolver],
