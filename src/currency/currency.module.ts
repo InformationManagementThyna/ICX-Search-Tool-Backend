@@ -1,25 +1,23 @@
 // src/currency/currency.module.ts
 import { Module } from '@nestjs/common';
 import { CurrencyService } from './currency.service';
-import { CurrencyController } from './currency.controller';
+import { CurrencyResolver } from './currency.resolver';
 import { HttpModule } from '@nestjs/axios';
 import { ConfigModule, ConfigService } from '@nestjs/config';
 
 @Module({
   imports: [
-    // Register HttpModule async so we can read timeout from config/env
     HttpModule.registerAsync({
       imports: [ConfigModule],
       inject: [ConfigService],
       useFactory: (config: ConfigService) => ({
-        timeout: Number(config.get('HTTP_TIMEOUT_MS') || 5000), // ms
+        timeout: Number(config.get('HTTP_TIMEOUT_MS') || 5000),
         maxRedirects: 5,
       }),
     }),
     ConfigModule,
   ],
-  controllers: [CurrencyController],
-  providers: [CurrencyService],
+  providers: [CurrencyService, CurrencyResolver],
   exports: [CurrencyService],
 })
 export class CurrencyModule {}

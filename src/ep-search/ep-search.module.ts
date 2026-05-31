@@ -2,8 +2,8 @@
 import { Module } from '@nestjs/common';
 import { HttpModule } from '@nestjs/axios';
 import { ConfigModule, ConfigService } from '@nestjs/config';
+import { EpSearchResolver } from './ep-search.resolver';
 import { EpSearchService } from './ep-search.service';
-import { EpSearchController } from './ep-search.controller';
 
 @Module({
   imports: [
@@ -17,8 +17,7 @@ import { EpSearchController } from './ep-search.controller';
       inject: [ConfigService],
     }),
   ],
-  controllers: [EpSearchController],
-  providers: [EpSearchService],
+  providers: [EpSearchService, EpSearchResolver],
   exports: [EpSearchService],
 })
 export class EpSearchModule {}

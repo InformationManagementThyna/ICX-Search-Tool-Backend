@@ -3,25 +3,26 @@ import { Module } from '@nestjs/common';
 import { CacheModule } from '@nestjs/cache-manager';
 import { MongooseModule } from '@nestjs/mongoose';
 import { ConfigModule } from '@nestjs/config';
+import { GraphQLModule } from '@nestjs/graphql';
+import { ApolloDriver, ApolloDriverConfig } from '@nestjs/apollo';
+import { join } from 'path';
 
-import { PersonsModule } from './persons/persons.module';
-import { AuthenticationModule } from './authentication/authentication.module';
 import { OpportunitiesModule } from './opportunities/opportunities.module';
 import { CurrencyModule } from './currency/currency.module';
+import { EpSearchModule } from './ep-search/ep-search.module';
+import { CostLifeModule } from './cost-life/cost-life.module';
 
 import { AppController } from './app.controller';
 import { AppService } from './app.service';
-import { EpSearchModule } from './ep-search/ep-search.module';
-import { CostLifeModule } from './cost-life/cost-life.module';
+import { AppResolver } from './app.resolver'; // add this import
 
 @Module({
   imports: [
     ConfigModule.forRoot({ isGlobal: true }),
 
-    // Make cache module available globally to all modules
     CacheModule.register({
       isGlobal: true,
-      ttl: Number(process.env.CACHE_TTL_SECONDS) || 60, // seconds
+      ttl: Number(process.env.CACHE_TTL_SECONDS) || 60,
       max: 1000,
     }),
 
@@ -29,14 +30,20 @@ import { CostLifeModule } from './cost-life/cost-life.module';
       process.env.MONGO_URI || 'mongodb://localhost:27017/SearchTool',
     ),
 
-    PersonsModule,
-    AuthenticationModule,
+    GraphQLModule.forRoot<ApolloDriverConfig>({
+      driver: ApolloDriver,
+      autoSchemaFile: join(process.cwd(), 'src/schema.gql'),
+      sortSchema: true,
+      playground: true,
+      context: ({ req, res }) => ({ req, res }),
+    }),
+
     OpportunitiesModule,
     CurrencyModule,
-    EpSearchModule, // <-- add this
+    EpSearchModule,
     CostLifeModule,
   ],
   controllers: [AppController],
-  providers: [AppService],
+  providers: [AppService, AppResolver], // add AppResolver here
 })
 export class AppModule {}

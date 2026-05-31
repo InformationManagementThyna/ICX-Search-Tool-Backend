@@ -1,9 +1,9 @@
+// src/cost-life/cost-life.service.ts
 import { Injectable, NotFoundException } from '@nestjs/common';
 import { InjectModel } from '@nestjs/mongoose';
 import { Model, isValidObjectId } from 'mongoose';
 import { Item, ItemDocument } from './schemas/item.schema';
-import { CreateItemDto } from './dto/create-item.dto';
-import { UpdateItemDto } from './dto/update-item.dto';
+import { CreateItemInput, UpdateItemInput } from './dto/item.types';
 
 @Injectable()
 export class CostLifeService {
@@ -11,8 +11,8 @@ export class CostLifeService {
     @InjectModel(Item.name) private readonly itemModel: Model<ItemDocument>,
   ) {}
 
-  async create(dto: CreateItemDto) {
-    const created = new this.itemModel(dto);
+  async create(input: CreateItemInput) {
+    const created = new this.itemModel(input);
     return created.save();
   }
 
@@ -27,10 +27,10 @@ export class CostLifeService {
     return item;
   }
 
-  async update(id: string, dto: UpdateItemDto) {
+  async update(id: string, input: UpdateItemInput) {
     if (!isValidObjectId(id)) throw new NotFoundException('Item not found');
     const updated = await this.itemModel
-      .findByIdAndUpdate(id, dto, { new: true, runValidators: true })
+      .findByIdAndUpdate(id, input, { new: true, runValidators: true })
       .exec();
     if (!updated) throw new NotFoundException('Item not found');
     return updated;

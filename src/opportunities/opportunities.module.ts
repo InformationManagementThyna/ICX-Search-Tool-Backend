@@ -1,9 +1,10 @@
+// src/opportunities/opportunities.module.ts
 import { Module } from '@nestjs/common';
 import { MongooseModule } from '@nestjs/mongoose';
-import { OpportunitiesController } from './opportunities.controller';
 import { HttpModule } from '@nestjs/axios';
 import { ExpaService } from './expa.service';
 import { OpportunitiesService } from './opportunities.service';
+import { OpportunitiesResolver } from './opportunities.resolver';
 import { Opportunity, OpportunitySchema } from './schemas/opportunity.schema';
 
 @Module({
@@ -13,8 +14,7 @@ import { Opportunity, OpportunitySchema } from './schemas/opportunity.schema';
     ]),
     HttpModule,
   ],
-  controllers: [OpportunitiesController],
-  providers: [OpportunitiesService, ExpaService],
+  providers: [OpportunitiesService, ExpaService, OpportunitiesResolver],
   exports: [OpportunitiesService],
 })
 export class OpportunitiesModule {}

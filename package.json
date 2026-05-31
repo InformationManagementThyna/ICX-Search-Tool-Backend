@@ -20,17 +20,20 @@
     "test:e2e": "jest --config ./test/jest-e2e.json"
   },
   "dependencies": {
+    "@apollo/server": "^5.5.1",
+    "@as-integrations/express5": "^1.1.2",
+    "@nestjs/apollo": "^13.4.2",
     "@nestjs/axios": "^4.0.1",
     "@nestjs/cache-manager": "^3.0.1",
     "@nestjs/common": "^11.1.9",
     "@nestjs/config": "^4.0.2",
     "@nestjs/core": "^11.1.9",
+    "@nestjs/graphql": "^13.4.2",
     "@nestjs/jwt": "^11.0.2",
     "@nestjs/mapped-types": "^2.1.0",
     "@nestjs/mongoose": "^11.0.4",
     "@nestjs/passport": "^11.0.5",
     "@nestjs/platform-express": "^11.0.1",
-    "@nestjs/swagger": "^11.2.3",
     "axios": "^1.13.2",
     "cache-manager": "^7.2.7",
     "class-transformer": "^0.5.1",
@@ -38,6 +41,7 @@
     "cookie-parser": "^1.4.7",
     "dotenv": "^17.2.3",
     "google-auth-library": "^10.5.0",
+    "graphql": "^16.14.0",
     "helmet": "^8.1.0",
     "iso-639-1": "^3.1.5",
     "mongoose": "^8.20.2",
@@ -45,7 +49,6 @@
     "passport-jwt": "^4.0.1",
     "reflect-metadata": "^0.2.2",
     "rxjs": "^7.8.1",
-    "swagger-ui-express": "^5.0.1",
     "world-countries": "^5.1.0"
   },
   "devDependencies": {

@@ -1,9 +1,5 @@
 // src/ep-search/ep-search.service.ts
-import {
-  Injectable,
-  InternalServerErrorException,
-  NotFoundException,
-} from '@nestjs/common';
+import { Injectable, InternalServerErrorException } from '@nestjs/common';
 import { HttpService } from '@nestjs/axios';
 import { ConfigService } from '@nestjs/config';
 import { lastValueFrom } from 'rxjs';
@@ -11,7 +7,7 @@ import {
   EpSearchResult,
   ExchangeSummary,
   PersonSummary,
-} from './dto/ep-search.dto';
+} from './dto/ep-search.types';
 
 @Injectable()
 export class EpSearchService {
@@ -93,7 +89,6 @@ export class EpSearchService {
       per_page: 500,
     };
 
-    // Normalize Authorization header:
     const authHeader =
       this.adminToken.startsWith('Bearer') ||
       this.adminToken.startsWith('bearer')
@@ -115,12 +110,10 @@ export class EpSearchService {
       const resp = await lastValueFrom(resp$);
       const body = resp.data;
 
-      // If GraphQL returned errors but there is data, prefer to proceed with data and log errors.
       if (
         body?.errors &&
         (!body?.data || !body.data.allOpportunityApplication)
       ) {
-        // serious error -> throw
         throw new InternalServerErrorException({
           message: 'EXPA GraphQL returned errors',
           details: body.errors,
@@ -140,7 +133,6 @@ export class EpSearchService {
         };
       }
 
-      // Filter by host LC from env (default 1277)
       const filtered = apps.filter((app: any) => {
         const host = app?.host_lc ?? app?.opportunity?.host_lc;
         if (!host || host.id == null) return false;
@@ -148,8 +140,6 @@ export class EpSearchService {
       });
 
       if (!filtered.length) {
-        // person exists but no exchange hosted by default LC
-        // try to pick person info from first app.person if available
         const personFromApp = apps[0]?.person;
         const person: PersonSummary | undefined = personFromApp
           ? {
@@ -167,7 +157,6 @@ export class EpSearchService {
         };
       }
 
-      // Map to ExchangeSummary
       const exchanges: ExchangeSummary[] = filtered.map((app: any) => ({
         application_id: app.id,
         id: app.id,
@@ -208,7 +197,6 @@ export class EpSearchService {
           : null,
       }));
 
-      // Person summary: prefer the person object inside an application
       const personObj =
         (filtered[0] && filtered[0].person) ||
         (apps[0] && apps[0].person) ||
@@ -229,7 +217,6 @@ export class EpSearchService {
         exchanges,
       };
     } catch (err: any) {
-      // If Nest HTTP exceptions were thrown upstream, rethrow them
       if (err?.response && err?.status) throw err;
       const details = err?.response?.data ?? err?.message ?? err;
       throw new InternalServerErrorException({
