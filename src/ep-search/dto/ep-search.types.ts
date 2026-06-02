@@ -1,28 +1,15 @@
 // src/ep-search/dto/ep-search.types.ts
 import { ObjectType, Field, ID } from '@nestjs/graphql';
 
-@ObjectType()
-export class LcSummary {
-  @Field(() => ID, { nullable: true })
-  id?: string | number;
-
-  @Field({ nullable: true })
-  name?: string;
-}
+// ─── Person Profile (shown once at the top) ───────────────────────────────────
 
 @ObjectType()
-export class OrganisationSummary {
-  @Field(() => ID, { nullable: true })
-  id?: string | number;
-
-  @Field({ nullable: true })
-  name?: string;
-}
-
-@ObjectType()
-export class PersonSummary {
+export class PersonProfile {
   @Field(() => ID)
   id!: string | number;
+
+  @Field({ nullable: true })
+  full_name?: string;
 
   @Field({ nullable: true })
   first_name?: string;
@@ -31,85 +18,43 @@ export class PersonSummary {
   last_name?: string;
 
   @Field({ nullable: true })
-  full_name?: string;
+  home_lc?: string;
 
   @Field({ nullable: true })
-  email?: string;
+  home_mc?: string;
+
+  @Field({ nullable: true })
+  date_of_birth?: string;
+
+  @Field(() => [String], { nullable: true })
+  nationalities?: string[];
+
+  @Field(() => [String], { nullable: true })
+  skills?: string[];
+
+  @Field(() => [String], { nullable: true })
+  backgrounds?: string[];
+
+  @Field(() => [String], { nullable: true })
+  languages?: string[];
 }
 
+// ─── Application Cards ────────────────────────────────────────────────────────
+
+// ✅ REALIZED / FINISHED / COMPLETED — full details
 @ObjectType()
-export class OpportunitySummary {
-  @Field(() => ID, { nullable: true })
-  id?: string | number;
-
-  @Field({ nullable: true })
-  title?: string;
-
-  @Field(() => OrganisationSummary, { nullable: true })
-  organisation?: OrganisationSummary;
-
-  @Field(() => LcSummary, { nullable: true })
-  host_lc?: LcSummary;
-}
-
-@ObjectType()
-export class SlotSummary {
-  @Field(() => ID, { nullable: true })
-  id?: string | number;
-
-  @Field({ nullable: true })
-  title?: string;
-
-  @Field({ nullable: true })
-  start_date?: string;
-
-  @Field({ nullable: true })
-  end_date?: string;
-}
-
-@ObjectType()
-export class ExchangeMeta {
-  @Field({ nullable: true })
-  host_name?: string;
-
-  @Field({ nullable: true })
-  manager_name?: string;
-
-  @Field({ nullable: true })
-  manager_number?: string;
-
-  @Field({ nullable: true })
-  date_matched?: string;
-
-  @Field({ nullable: true })
-  date_approved?: string;
-
-  @Field({ nullable: true })
-  date_realized?: string;
-
-  @Field({ nullable: true })
-  system_comments?: string;
-
-  @Field({ nullable: true })
-  testimonial?: string;
-}
-
-@ObjectType()
-export class ExchangeSummary {
+export class RealExperienceCard {
   @Field(() => ID, { nullable: true })
   application_id?: string | number;
 
-  @Field(() => ID, { nullable: true })
-  id?: string | number;
-
-  @Field({ nullable: true })
-  created_at?: string;
-
-  @Field({ nullable: true })
-  current_status?: string;
-
   @Field({ nullable: true })
   status?: string;
+
+  @Field({ nullable: true })
+  opportunity_title?: string;
+
+  @Field({ nullable: true })
+  organisation?: string;
 
   @Field({ nullable: true })
   experience_start_date?: string;
@@ -118,35 +63,139 @@ export class ExchangeSummary {
   experience_end_date?: string;
 
   @Field({ nullable: true })
-  date_matched?: string;
+  date_realized?: string;
 
   @Field({ nullable: true })
   date_approved?: string;
 
   @Field({ nullable: true })
+  slot_start_date?: string;
+
+  @Field({ nullable: true })
+  slot_end_date?: string;
+
+  @Field({ nullable: true })
+  programme?: string;
+
+  @Field({ nullable: true })
+  host_lc?: string;
+
+  @Field({ nullable: true })
+  message?: string;
+}
+
+// ⏳ APPROVED — medium details
+@ObjectType()
+export class ApprovedCard {
+  @Field(() => ID, { nullable: true })
+  application_id?: string | number;
+
+  @Field({ nullable: true })
+  status?: string;
+
+  @Field({ nullable: true })
+  opportunity_title?: string;
+
+  @Field({ nullable: true })
+  date_approved?: string;
+
+  @Field({ nullable: true })
+  slot_start_date?: string;
+
+  @Field({ nullable: true })
+  slot_end_date?: string;
+
+  @Field({ nullable: true })
+  programme?: string;
+
+  @Field({ nullable: true })
+  message?: string;
+}
+
+// ✋ ACCEPTED — medium details
+@ObjectType()
+export class AcceptedCard {
+  @Field(() => ID, { nullable: true })
+  application_id?: string | number;
+
+  @Field({ nullable: true })
+  status?: string;
+
+  @Field({ nullable: true })
+  opportunity_title?: string;
+
+  @Field({ nullable: true })
+  date_matched?: string;
+
+  @Field({ nullable: true })
+  programme?: string;
+
+  @Field({ nullable: true })
+  message?: string;
+}
+
+// 💔 REALIZATION BROKEN — medium details
+@ObjectType()
+export class RealizationBrokenCard {
+  @Field(() => ID, { nullable: true })
+  application_id?: string | number;
+
+  @Field({ nullable: true })
+  status?: string;
+
+  @Field({ nullable: true })
+  opportunity_title?: string;
+
+  @Field({ nullable: true })
   date_realized?: string;
 
   @Field({ nullable: true })
-  matched_or_rejected_at?: string;
-
-  @Field(() => LcSummary, { nullable: true })
-  host_lc?: LcSummary;
+  experience_start_date?: string;
 
   @Field({ nullable: true })
-  host_lc_name?: string;
+  experience_end_date?: string;
 
-  @Field(() => ExchangeMeta, { nullable: true })
-  meta?: ExchangeMeta;
+  @Field({ nullable: true })
+  programme?: string;
 
-  @Field(() => OpportunitySummary, { nullable: true })
-  opportunity?: OpportunitySummary;
-
-  @Field(() => SlotSummary, { nullable: true })
-  slot?: SlotSummary;
-
-  @Field(() => PersonSummary, { nullable: true })
-  person?: PersonSummary;
+  @Field({ nullable: true })
+  message?: string;
 }
+
+// ❌ APPROVAL BROKEN / WITHDRAWN / REJECTED — light details
+@ObjectType()
+export class CancelledCard {
+  @Field(() => ID, { nullable: true })
+  application_id?: string | number;
+
+  @Field({ nullable: true })
+  status?: string;
+
+  @Field({ nullable: true })
+  opportunity_title?: string;
+
+  @Field({ nullable: true })
+  programme?: string;
+
+  @Field({ nullable: true })
+  message?: string;
+}
+
+// ─── Summary ──────────────────────────────────────────────────────────────────
+
+@ObjectType()
+export class EpSummary {
+  @Field()
+  total_applications!: number;
+
+  @Field()
+  has_real_experience!: boolean;
+
+  @Field()
+  real_experience_count!: number;
+}
+
+// ─── Main Result ──────────────────────────────────────────────────────────────
 
 @ObjectType()
 export class EpSearchResult {
@@ -156,9 +205,39 @@ export class EpSearchResult {
   @Field({ nullable: true })
   message?: string;
 
-  @Field(() => PersonSummary, { nullable: true })
-  person?: PersonSummary;
+  @Field(() => PersonProfile, { nullable: true })
+  person?: PersonProfile;
 
-  @Field(() => [ExchangeSummary], { nullable: true })
-  exchanges?: ExchangeSummary[];
+  @Field(() => EpSummary, { nullable: true })
+  summary?: EpSummary;
+
+  // ✅ Real experiences
+  @Field(() => [RealExperienceCard], { nullable: true })
+  realized?: RealExperienceCard[];
+
+  @Field(() => [RealExperienceCard], { nullable: true })
+  finished?: RealExperienceCard[];
+
+  @Field(() => [RealExperienceCard], { nullable: true })
+  completed?: RealExperienceCard[];
+
+  // ⏳ Pending
+  @Field(() => [ApprovedCard], { nullable: true })
+  approved?: ApprovedCard[];
+
+  @Field(() => [AcceptedCard], { nullable: true })
+  accepted?: AcceptedCard[];
+
+  // ❌ Broken / cancelled
+  @Field(() => [RealizationBrokenCard], { nullable: true })
+  realization_broken?: RealizationBrokenCard[];
+
+  @Field(() => [CancelledCard], { nullable: true })
+  approval_broken?: CancelledCard[];
+
+  @Field(() => [CancelledCard], { nullable: true })
+  withdrawn?: CancelledCard[];
+
+  @Field(() => [CancelledCard], { nullable: true })
+  rejected?: CancelledCard[];
 }
