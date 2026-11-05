@@ -1,0 +1,100 @@
+rejected :5656589
+
+
+
+
+accepted : no one accepted in the liste
+
+
+
+
+
+approved :5897207 ,,,    5641725
+
+
+
+
+approvel broken :5723852   ,,,   5721439   ,,,  5716676
+
+
+
+realized :5756265   ,,,   5390250 ,,,  6068488
+
+
+
+
+finished :5516266    ,,,    5889372
+ 
+
+
+withdrawn : 5490573
+
+
+
+completed :5485587  ,,   5397830   ,,,   5767216    ,,,,,    5794258
+
+
+realization_broken: 5733745    ,,,    5938642
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+query {
+  searchPerson(personId: 5485587) {
+    found
+    message
+    person {
+      id
+      full_name
+      date_of_birth
+      home_lc
+      home_mc
+      nationalities
+      skills
+      backgrounds
+      languages
+    }
+    summary {
+      total_applications
+      has_real_experience
+      real_experience_count
+    }
+    realized {
+      application_id
+      opportunity_title
+      organisation
+      experience_start_date
+      experience_end_date
+      date_realized
+      slot_start_date
+      slot_end_date
+      programme
+      host_lc
+      message
+    }
+    finished { application_id opportunity_title experience_start_date experience_end_date message }
+    completed { application_id opportunity_title experience_start_date experience_end_date message }
+    approved { application_id opportunity_title date_approved slot_start_date slot_end_date message }
+    accepted { application_id opportunity_title date_matched message }
+    realization_broken { application_id opportunity_title date_realized experience_start_date message }
+    approval_broken { application_id opportunity_title message }
+    withdrawn { application_id opportunity_title message }
+    rejected { application_id opportunity_title message }
+  }
+}
